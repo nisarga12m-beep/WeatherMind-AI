@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherMind AI | ML Weather Predictions</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">WeatherMind <strong>AI</strong></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="predictions.html" class="active">Predictions</a>
+      <a href="insights.html">Insights</a>
+      <a href="explore.html">Explore Cities</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- 2. PREDICTIONS MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- Header & City Search -->
+    <section class="dashboard-header">
+      <div>
+        <h1 id="predCityTitle">ML Weather Predictions</h1>
+        <p class="muted-text" id="predModelSubtitle">Random Forest Regressor &amp; Classifier</p>
+      </div>
+
+      <div class="dashboard-controls">
+        <form class="search-box compact-search" id="predSearchForm">
+          <input
+            type="text"
+            id="predCityInput"
+            placeholder="Predict for any city..."
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Predict</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Status Message -->
+    <p class="status-message" id="predStatus">Running ML models...</p>
+
+    <!-- Primary ML Forecast Card -->
+    <section class="current-weather-card">
+      <div class="current-temp-group">
+        <div class="weather-icon" id="predIcon">🤖</div>
+        <div>
+          <span class="metric-label">ML Predicted Tomorrow High</span>
+          <h2 id="mlTempVal">--°C</h2>
+          <p class="weather-condition" id="mlRainVerdict">Calculating rainfall risk...</p>
+        </div>
+      </div>
+
+      <div class="sun-times">
+        <div>
+          <span class="metric-label">Rain Probability</span>
+          <strong id="mlRainProb">--%</strong>
+        </div>
+        <div>
+          <span class="metric-label">Open-Meteo Official</span>
+          <strong id="officialTempVal">--°C</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's Input Features Used by the ML Model -->
+    <section class="dashboard-section">
+      <h2>Today's Live Input Features (Fed into ML Model)</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Today Max Temp</span>
+          <h3 id="featTempMax">--°C</h3>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Today Min Temp</span>
+          <h3 id="featTempMin">--°C</h3>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Today Rainfall</span>
+          <h3 id="featRain">-- mm</h3>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Today Max Wind</span>
+          <h3 id="featWind">-- km/h</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Explanation Card (Great for Portfolio & Viva) -->
+    <section class="dashboard-section">
+      <h2>How WeatherMind ML Works</h2>
+      <p class="muted-text">
+        WeatherMind AI uses two <strong>Scikit-learn Random Forest</strong> models trained on 1 year of historical Open-Meteo weather records.
+        The <strong>Random Forest Regressor</strong> predicts tomorrow's maximum temperature, while the <strong>Random Forest Classifier</strong> estimates the probability of rainfall (&gt; 0.5 mm) using today's live temperature range, precipitation, and wind speed.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer class="footer">
+    <p>WeatherMind AI — Multilingual Conversational Weather Intelligence</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/predictions.js"></script>
+</body>
+</html>

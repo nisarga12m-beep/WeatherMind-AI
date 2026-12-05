@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherMind AI | Multilingual Weather Intelligence</title>
+  <!-- Connects our CSS design file (we will fill this in Step 4) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">WeatherMind <strong>AI</strong></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="predictions.html">Predictions</a>
+      <a href="insights.html">Insights</a>
+      <a href="explore.html">Explore Cities</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <!-- Mobile menu button (for phone screens) -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- 2. MAIN HERO / WELCOME SECTION -->
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="badge">Multilingual Conversational Weather Intelligence</p>
+        <h1>WeatherMind AI</h1>
+        <p class="tagline">Your weather. Your language. Your intelligent assistant.</p>
+        <p class="intro-text">
+          Get live forecasts, machine-learning predictions, and weather risk insights—or simply talk to our AI assistant in English, Hindi, Kannada, Tamil, or Telugu.
+        </p>
+
+        <!-- City Search Box -->
+        <form class="search-box" id="homeSearchForm">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Search any city (e.g., Bengaluru, Chennai, Mumbai)..."
+            required
+          >
+          <button type="submit">Search</button>
+        </form>
+
+        <!-- Main Action Buttons -->
+        <div class="hero-buttons">
+          <a href="assistant.html" class="btn btn-primary">Talk to AI</a>
+          <a href="dashboard.html" class="btn btn-secondary">Explore Weather</a>
+        </div>
+      </div>
+
+      <!-- Futuristic Animated AI Orb -->
+      <div class="hero-visual">
+        <div class="ai-orb-container">
+          <div class="ai-orb"></div>
+          <p class="orb-status">AI Assistant Ready • 5 Languages</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI ASSISTANT INTRODUCTION & SUGGESTED QUESTIONS -->
+    <section class="ai-preview">
+      <h2>Meet Your Conversational Weather Assistant</h2>
+      <p>
+        Ask natural questions by typing or speaking. WeatherMind AI reads real weather data and machine-learning outputs to give you clear, honest answers.
+      </p>
+
+      <div class="suggested-questions">
+        <button class="question-chip">"What is the weather today?"</button>
+        <button class="question-chip">"Will it rain tomorrow?"</button>
+        <button class="question-chip">"Should I carry an umbrella?"</button>
+        <button class="question-chip">"Explain today's forecast in Kannada"</button>
+      </div>
+    </section>
+
+    <!-- 4. FEATURE CARDS -->
+    <section class="features">
+      <h2>What You Can Explore</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Live Weather</h3>
+          <p>Real-time temperature, humidity, wind speed, UV index, and 7-day forecasts powered by Open-Meteo.</p>
+          <a href="dashboard.html">Open Dashboard →</a>
+        </div>
+
+        <div class="feature-card">
+          <h3>Smart Predictions</h3>
+          <p>Machine-learning models that forecast temperature and rainfall with transparent accuracy metrics.</p>
+          <a href="predictions.html">View Predictions →</a>
+        </div>
+
+        <div class="feature-card">
+          <h3>Weather Insights</h3>
+          <p>Anomaly detection to spot unusual temperature or rainfall patterns and explain possible weather risks.</p>
+          <a href="insights.html">See Insights →</a>
+        </div>
+
+        <div class="feature-card">
+          <h3>Explore Cities</h3>
+          <p>Compare multiple cities side by side on temperature, wind, and rainfall with an interactive map.</p>
+          <a href="explore.html">Compare Cities →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="footer">
+    <p>WeatherMind AI — A Multilingual Conversational Weather Intelligence and Prediction System</p>
+    <p class="footer-note">Built as a CSE College Project</p>
+  </footer>
+
+  <!-- Connects our JavaScript file (we will fill this in Step 5) -->
+  <script src="js/script.js"></script>
+</body>
+</html>

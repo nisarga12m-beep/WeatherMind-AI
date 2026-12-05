@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherMind AI | Explore Cities</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">WeatherMind <strong>AI</strong></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="predictions.html">Predictions</a>
+      <a href="insights.html">Insights</a>
+      <a href="explore.html" class="active">Explore Cities</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- 2. EXPLORE CITIES MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- Header & Add Custom City -->
+    <section class="dashboard-header">
+      <div>
+        <h1>Explore Global &amp; Indian Cities</h1>
+        <p class="muted-text">Compare live weather across cities or jump directly to their Dashboard &amp; ML Forecast</p>
+      </div>
+
+      <div class="dashboard-controls">
+        <form class="search-box compact-search" id="exploreSearchForm">
+          <input
+            type="text"
+            id="exploreCityInput"
+            placeholder="Add any city to compare..."
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Add City</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Status Message -->
+    <p class="status-message" id="exploreStatus">Loading live weather for featured cities...</p>
+
+    <!-- Live Cities Grid -->
+    <section class="dashboard-section">
+      <h2>Live City Snapshots</h2>
+      <div class="metrics-grid" id="citiesGrid">
+        <!-- City cards are injected here by js/explore.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer class="footer">
+    <p>WeatherMind AI — Multilingual Conversational Weather Intelligence</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

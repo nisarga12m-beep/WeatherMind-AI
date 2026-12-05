@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherMind AI | Smart Weather Insights</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">WeatherMind <strong>AI</strong></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="predictions.html">Predictions</a>
+      <a href="insights.html" class="active">Insights</a>
+      <a href="explore.html">Explore Cities</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- 2. INSIGHTS MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- Header & City Search -->
+    <section class="dashboard-header">
+      <div>
+        <h1 id="insightsCityTitle">Smart Weather Insights</h1>
+        <p class="muted-text">Actionable daily recommendations powered by live weather data</p>
+      </div>
+
+      <div class="dashboard-controls">
+        <form class="search-box compact-search" id="insightsSearchForm">
+          <input
+            type="text"
+            id="insightsCityInput"
+            placeholder="Check insights for any city..."
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Update</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Status Message -->
+    <p class="status-message" id="insightsStatus">Analyzing live weather conditions...</p>
+
+    <!-- Lifestyle & Safety Recommendations Grid -->
+    <section class="dashboard-section">
+      <h2>Today's Actionable Recommendations</h2>
+      <div class="metrics-grid">
+
+        <div class="metric-card">
+          <span class="metric-label">👕 What to Wear</span>
+          <h3 id="outfitTitle">--</h3>
+          <p class="muted-text" id="outfitDesc">Loading advice...</p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">☔ Umbrella &amp; Rain</span>
+          <h3 id="rainTitle">--</h3>
+          <p class="muted-text" id="rainDesc">Loading advice...</p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">☀️ UV &amp; Sun Safety</span>
+          <h3 id="uvTitle">--</h3>
+          <p class="muted-text" id="uvDesc">Loading advice...</p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">🏃 Outdoor Exercise</span>
+          <h3 id="outdoorTitle">--</h3>
+          <p class="muted-text" id="outdoorDesc">Loading advice...</p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">💧 Hydration &amp; Humidity</span>
+          <h3 id="humidityTitle">--</h3>
+          <p class="muted-text" id="humidityDesc">Loading advice...</p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">🚗 Travel &amp; Wind</span>
+          <h3 id="windTitle">--</h3>
+          <p class="muted-text" id="windDesc">Loading advice...</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer class="footer">
+    <p>WeatherMind AI — Multilingual Conversational Weather Intelligence</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/insights.js"></script>
+</body>
+</html>

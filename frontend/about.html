@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherMind AI | About &amp; Architecture</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">WeatherMind <strong>AI</strong></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="predictions.html">Predictions</a>
+      <a href="insights.html">Insights</a>
+      <a href="explore.html">Explore Cities</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- 2. ABOUT & ARCHITECTURE MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- Header -->
+    <section class="dashboard-header">
+      <div>
+        <h1>About WeatherMind AI</h1>
+        <p class="muted-text">Multilingual Conversational Weather Intelligence &amp; Machine Learning Forecasting Platform</p>
+      </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="dashboard-section">
+      <h2>Project Overview</h2>
+      <p class="muted-text">
+        <strong>WeatherMind AI</strong> is a full-stack weather intelligence web application that combines live meteorological data,
+        a multilingual voice-and-text AI assistant, and custom-trained machine learning models into a single interactive interface.
+        Users can monitor live weather dashboards, ask natural-language weather questions in English, Hindi, Kannada, Tamil, or Telugu,
+        and generate next-day temperature and rainfall forecasts for any city worldwide.
+      </p>
+    </section>
+
+    <!-- System Architecture Grid -->
+    <section class="dashboard-section">
+      <h2>System Architecture &amp; Tech Stack</h2>
+      <div class="metrics-grid">
+
+        <div class="metric-card">
+          <span class="metric-label">🎨 Frontend Layer</span>
+          <h3>HTML, CSS &amp; JS</h3>
+          <p class="muted-text">
+            Responsive dark-theme UI with interactive Chart.js graphs, Web Speech API voice input/output, and synchronized city state via LocalStorage.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">⚙️ Backend API</span>
+          <h3>Python &amp; Flask</h3>
+          <p class="muted-text">
+            RESTful Flask server with CORS enabled, exposing <code>/api/chat</code> for AI responses and <code>/api/predict</code> for real-time ML inference.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">🤖 Conversational AI</span>
+          <h3>Groq API</h3>
+          <p class="muted-text">
+            Powered by <code>openai/gpt-oss-120b</code> on Groq, grounded in live Open-Meteo telemetry to deliver fast, accurate, multilingual answers.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">📊 Machine Learning</span>
+          <h3>Scikit-learn</h3>
+          <p class="muted-text">
+            Random Forest Regressor (tomorrow's max temperature) and Random Forest Classifier (rainfall probability) trained on 1 year of historical data.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">🌍 Weather Data</span>
+          <h3>Open-Meteo API</h3>
+          <p class="muted-text">
+            Provides live current conditions, 7-day forecasts, global city geocoding, and historical weather archives with no API key required.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">💾 Model Persistence</span>
+          <h3>Joblib (.pkl)</h3>
+          <p class="muted-text">
+            Trained models are serialized into <code>temp_model.pkl</code> and <code>rain_model.pkl</code> so Flask loads them once at startup for instant predictions.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- End-to-End Data Flow -->
+    <section class="dashboard-section">
+      <h2>End-to-End Data Flow</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Step 1 — Input</span>
+          <h3>City or Voice Query</h3>
+          <p class="muted-text">The user selects a city or speaks/types a question in their preferred language on the frontend (port 5500).</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Step 2 — Live Data</span>
+          <h3>Open-Meteo Fetch</h3>
+          <p class="muted-text">Flask geocodes the city and pulls real-time temperature, humidity, wind, UV, and precipitation data.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Step 3 — Intelligence</span>
+          <h3>Groq AI / ML Models</h3>
+          <p class="muted-text">Live data is injected into either the Groq LLM prompt or the Random Forest models to generate predictions.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Step 4 — Output</span>
+          <h3>Interactive UI</h3>
+          <p class="muted-text">Results render instantly as charts, insight cards, ML forecasts, or spoken multilingual replies.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer class="footer">
+    <p>WeatherMind AI — Multilingual Conversational Weather Intelligence</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

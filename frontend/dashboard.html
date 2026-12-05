@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherMind AI | Live Weather Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js library for drawing Temperature and Rainfall graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">WeatherMind <strong>AI</strong></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="assistant.html">AI Assistant</a>
+      <a href="predictions.html">Predictions</a>
+      <a href="insights.html">Insights</a>
+      <a href="explore.html">Explore Cities</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- 2. DASHBOARD MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- Top Controls: City Search & Refresh -->
+    <section class="dashboard-header">
+      <div>
+        <h1 id="cityName">Bengaluru, India</h1>
+        <p id="currentDate" class="muted-text">Loading date...</p>
+      </div>
+
+      <div class="dashboard-controls">
+        <form class="search-box compact-search" id="dashboardSearchForm">
+          <input
+            type="text"
+            id="dashboardCityInput"
+            placeholder="Search city..."
+            required
+          >
+          <button type="submit">Search</button>
+        </form>
+        <button id="refreshBtn" class="btn btn-secondary">↻ Refresh</button>
+      </div>
+    </section>
+
+    <!-- Status / Error Message Area -->
+    <p id="statusMessage" class="status-message"></p>
+
+    <!-- Current Weather Hero Card -->
+    <section class="current-weather-card">
+      <div class="current-temp-group">
+        <span id="weatherIcon" class="weather-icon">⛅</span>
+        <div>
+          <h2 id="currentTemp">--°C</h2>
+          <p id="weatherCondition" class="weather-condition">Loading live weather...</p>
+        </div>
+      </div>
+
+      <div class="sun-times">
+        <div>
+          <span class="metric-label">Sunrise</span>
+          <strong id="sunriseTime">--:--</strong>
+        </div>
+        <div>
+          <span class="metric-label">Sunset</span>
+          <strong id="sunsetTime">--:--</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Key Metric Cards -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Humidity</span>
+        <h3 id="humidityVal">--%</h3>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Wind Speed</span>
+        <h3 id="windVal">-- km/h</h3>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Pressure</span>
+        <h3 id="pressureVal">-- hPa</h3>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">UV Index</span>
+        <h3 id="uvVal">--</h3>
+      </div>
+    </section>
+
+    <!-- Hourly Forecast -->
+    <section class="dashboard-section">
+      <h2>Next 12 Hours</h2>
+      <div id="hourlyContainer" class="hourly-grid">
+        <p class="muted-text">Hourly forecast will appear here once connected to Open-Meteo.</p>
+      </div>
+    </section>
+
+    <!-- Charts Section (Temperature & Rainfall) -->
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h2>Temperature Trend (°C)</h2>
+        <canvas id="tempChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Rainfall Forecast (mm)</h2>
+        <canvas id="rainChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 7-Day Forecast -->
+    <section class="dashboard-section">
+      <h2>7-Day Forecast</h2>
+      <div id="dailyContainer" class="daily-list">
+        <p class="muted-text">7-day forecast will appear here once connected to Open-Meteo.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer class="footer">
+    <p>WeatherMind AI — Official Live Weather powered by Open-Meteo</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

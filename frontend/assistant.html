@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherMind AI | Conversational Weather Assistant</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">WeatherMind <strong>AI</strong></span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="assistant.html" class="active">AI Assistant</a>
+      <a href="predictions.html">Predictions</a>
+      <a href="insights.html">Insights</a>
+      <a href="explore.html">Explore Cities</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- 2. AI ASSISTANT MAIN LAYOUT -->
+  <main class="assistant-main">
+
+    <!-- Left Panel: Animated AI Visual, Language & Voice Controls -->
+    <section class="assistant-sidebar">
+      <div class="assistant-visual-card">
+        <div class="ai-orb assistant-orb" id="assistantOrb"></div>
+        <p class="orb-status" id="assistantStatus">Ready to help</p>
+        <p class="muted-text assistant-city-note">
+          Active City: <strong id="assistantCity">Bengaluru</strong>
+        </p>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="control-card">
+        <label for="languageSelect" class="metric-label">Select Language</label>
+        <select id="languageSelect" class="language-select">
+          <option value="en-IN">English</option>
+          <option value="hi-IN">हिन्दी (Hindi)</option>
+          <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+          <option value="ta-IN">தமிழ் (Tamil)</option>
+          <option value="te-IN">తెలుగు (Telugu)</option>
+        </select>
+
+        <!-- Toggle Spoken Responses -->
+        <label class="voice-toggle">
+          <input type="checkbox" id="voiceOutputToggle" checked>
+          <span>Speak AI responses aloud</span>
+        </label>
+      </div>
+
+      <!-- Suggested Questions -->
+      <div class="control-card">
+        <span class="metric-label">Try Asking</span>
+        <div class="assistant-suggestions">
+          <button class="question-chip assistant-chip">What is the weather today?</button>
+          <button class="question-chip assistant-chip">Will it rain tomorrow?</button>
+          <button class="question-chip assistant-chip">Should I carry an umbrella?</button>
+          <button class="question-chip assistant-chip">Compare Bengaluru and Chennai weather</button>
+          <button class="question-chip assistant-chip">Explain today's forecast in Kannada</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Chat History & Input Bar -->
+    <section class="chat-panel">
+      <div class="chat-header">
+        <div>
+          <h1>WeatherMind AI Assistant</h1>
+          <p class="muted-text">Grounded in live Open-Meteo weather data</p>
+        </div>
+        <button id="clearChatBtn" class="btn btn-secondary btn-small">Clear Chat</button>
+      </div>
+
+      <!-- Conversation History -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+          <p>Hi! I'm WeatherMind AI. Ask me about today's weather, rain forecasts, or whether you need an umbrella—by typing or clicking the microphone button.</p>
+        </div>
+      </div>
+
+      <!-- Text Input + Microphone Form -->
+      <form class="chat-input-bar" id="chatForm">
+        <button type="button" id="micBtn" class="mic-btn" title="Speak your question">
+          🎤
+        </button>
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask about the weather in any language..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer class="footer">
+    <p>WeatherMind AI — Multilingual Conversational Weather Intelligence</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>
